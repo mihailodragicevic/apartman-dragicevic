@@ -1,0 +1,10 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { src: ImageMetadata; alt: string; widths: number[]; sizes: string; class?: string; eager?: boolean; high?: boolean; q?: number }
+const { src, alt, widths, sizes, class: klasa, eager = false, high = false, q = 52 } = Astro.props;
+const w = [...new Set(widths.map((x) => Math.min(x, src.width)))];
+const avif = await getImage({ src, widths: w, sizes, format: "avif", quality: q });
+const webp = await getImage({ src, widths: w, sizes, format: "webp", quality: 72, width: w[w.length - 1] });
+---
+<picture><source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} /><img src={webp.src} srcset={webp.srcSet.attribute} sizes={sizes} alt={alt} width={src.width} height={src.height} class={klasa} loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={high ? "high" : undefined} /></picture>

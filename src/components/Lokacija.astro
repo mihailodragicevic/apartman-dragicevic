@@ -1,0 +1,16 @@
+---
+import { copy, type Lang } from "../lib/copy";
+import { slike } from "../lib/slike";
+import { MAPA } from "../lib/ponuda";
+import Slika from "./Slika.astro";
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+---
+<section id="lokacija" class="sg">
+  <div class="w sek">
+    <div class="two lok"><div><h2 class="h h2">{c.o_h}</h2><p>{c.o_p}</p><a class="link" href={MAPA} rel="noopener">{c.o_b}</a></div>
+      <div data-v><div class="win"><Slika src={slike.ulaz!} alt={c.alt_dvoriste} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" /><div class="sh rise" aria-hidden="true"></div></div><div class="sill"></div></div></div>
+    <div class="rdw"><div class="rd" aria-hidden="true"><span class="road"></span><span class="car"></span></div>
+      <ul class="st5">{c.dist.map((d) => <li><b>{d.n}</b><span>{d.t}</span></li>)}</ul></div>
+  </div>
+</section>

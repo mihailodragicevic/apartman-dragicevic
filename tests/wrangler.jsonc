@@ -1,0 +1,6 @@
+{
+  // Samo za lokalni rad i testove. Prava baza i tajne su podešeni na Cloudflare-u.
+  "name": "apartman-lokalno",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "apartman", "database_id": "lokalna", "migrations_dir": "../migrations" }]
+}

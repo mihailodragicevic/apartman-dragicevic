@@ -1,0 +1,15 @@
+---
+import { copy, type Lang } from "../lib/copy";
+import { led } from "../lib/slike";
+import Slika from "./Slika.astro";
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+const imena = [c.l0, c.l1, c.l2, c.l3];
+---
+<section id="svetlo" class="sd pin" data-pin="svetlo">
+  <div class="stg"><div class="w sek two ldst">
+    <div><h2 class="h h2">{c.l_h}</h2><p>{c.l_p}</p>
+      <div class="lcs" role="group" aria-label={c.a_led}>{imena.map((n, i) => <button class={`lc c${i}`} type="button" data-led={i} aria-pressed="false"><span class={`k${i}`} aria-hidden="true"></span>{n}</button>)}</div></div>
+    <div class="ldw" data-v><div class="win">{led.map((s, i) => <Slika src={s} alt={i ? "" : c.alt_ledp} class={i ? `led led${i}` : undefined} widths={[360, 540, 720, 1080]} sizes="(max-width: 860px) 100vw, 490px" q={50} />)}<div class="sh rise" aria-hidden="true"></div></div><div class="sill"></div></div>
+  </div></div>
+</section>

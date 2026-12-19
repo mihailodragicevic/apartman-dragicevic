@@ -1,0 +1,17 @@
+---
+import { copy, type Lang } from "../lib/copy";
+import { BOOKING, EMAIL, INSTAGRAM, TELEFON, TELEFON_PRIKAZ } from "../lib/ponuda";
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+---
+<footer class="sd">
+  <div class="w">
+    <div class="lnc" data-v><p class="ln wi2 nw" data-np>{c.b_h}</p><a class="btn b66" href="#rez">{c.cta1}</a></div>
+    <div class="fkt">
+      <div class="fad"><a href="#vrh"><img src="/logo.svg" alt="Apartman Dragićević" width="307" height="215" loading="lazy" /></a><address>Apartman Dragićević<br />Pavla Orlovića 11, 15350 Bogatić<br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></address></div>
+      <nav class="fnv" aria-label={c.a_contact}><a href={`tel:${TELEFON}`}>{TELEFON_PRIKAZ}</a><a href={`viber://chat?number=%2B${TELEFON.slice(1)}`}>Viber</a><a href={`https://wa.me/${TELEFON.slice(1)}`} rel="noopener">WhatsApp</a><a href={lang === "sr" ? BOOKING : BOOKING.replace(".sr.html", ".html")} rel="noopener">Booking</a><a href={INSTAGRAM} rel="noopener">Instagram</a></nav>
+      <p class="fby"><a href={lang === "sr" ? "/privatnost/" : "/en/privacy/"}>{c.privA}</a><span>{c.b_by} <a href={`https://mihailodev.com/${lang}`} rel="noopener">MihailoDev</a></span></p>
+    </div>
+  </div>
+</footer>
+<div id="traka" class="sd" hidden data-od={c.bar1} data-za={c.per} data-izaberite={c.cta1}><span><b>{c.bar1}</b><span>{c.per}</span></span><a class="btn" href="#rez">{c.cta1}</a></div>

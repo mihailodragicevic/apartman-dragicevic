@@ -1,0 +1,30 @@
+---
+import "../../styles/osnova.css";
+import "../../styles/domacin.css";
+import Osnova from "../../layouts/Osnova.astro";
+const kalendari = [["booking", "Booking", "Na Booking-u: Cene i raspoloživost, pa Sinhronizacija kalendara. Kopirajte link za izvoz i nalepite ga ovde."], ["airbnb", "Airbnb", "Na Airbnb-u: Kalendar, pa Dostupnost, pa Poveži kalendare. Kopirajte link i nalepite ga ovde."]] as const;
+---
+<Osnova lang="sr" title="Rezervacije, Apartman Dragićević" description="Panel sa rezervacijama" path="/panel/" noindex>
+  <header class="pgl mas"><div><img src="/logo.svg" alt="Apartman Dragićević" width="307" height="215" /><h1 class="h h1">Rezervacije</h1></div><div id="alat" hidden><span id="syB"></span><span id="syA"></span><button class="obr" id="osvezi" type="button">Osvežite kalendare</button><button class="linkb" id="odjava" type="button">Odjava</button></div></header>
+  <main>
+    <div id="ulaz" hidden>
+      <h2 class="h">Prijavite se</h2><p id="ulazOpis">Upišite email apartmana. Na njega stiže link za ulazak, bez lozinke.</p>
+      <form id="ulazForma" class="pol"><label for="uEmail">Email</label><div class="red"><input id="uEmail" type="email" autocomplete="email" required maxlength="120" /><button class="btn" type="submit">Pošaljite link</button></div></form>
+      <p class="opo" id="ulazPoruka" role="status" hidden></p>
+    </div>
+    <div id="tabla" class="pti" hidden>
+      <p class="opo psv" id="upozorenje" role="status" hidden></p>
+      <section class="pka"><div class="pme"><h2 id="pMesec" aria-live="polite"></h2><div><button class="str" id="pPre" type="button" aria-label="Prethodni mesec"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 3l-8 8 8 8"></path></svg></button><button class="str" id="pSle" type="button" aria-label="Sledeći mesec"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 3l8 8-8 8"></path></svg></button></div></div>
+        <p>Kliknite na slobodan dan da ga zatvorite.</p>
+        <div class="g7 g7h" aria-hidden="true">{["pon", "uto", "sre", "čet", "pet", "sub", "ned"].map((d) => <span>{d}</span>)}</div><div class="g7" id="pDani"></div>
+        <div class="leg"><span><i class="sajt"></i>Sajt</span><span><i class="booking"></i>Booking</span><span><i class="airbnb"></i>Airbnb</span><span><i class="ceka"></i>Čeka potvrdu</span><span><i class="zatvoreno"></i>Zatvoreno</span></div></section>
+      <section class="pze"><h2 id="pCeka" aria-live="polite"></h2><div class="zah" id="pZahtevi"></div></section>
+      <section class="psv"><h2>Potvrđeni boravci</h2><div class="tw" role="region" aria-label="Potvrđeni boravci" tabindex="0"><table><thead><tr><th scope="col">Dolazak</th><th scope="col">Odlazak</th><th scope="col">Gost</th><th scope="col">Telefon</th><th scope="col">Osobe</th><th scope="col">Izvor</th><th scope="col">Cena</th><th scope="col"><span class="vh">Radnja</span></th></tr></thead><tbody id="pBoravci"></tbody></table></div><p id="pNema" hidden>Još nema potvrđenih boravaka.</p></section>
+      <section class="psv" id="kalendari"><h2>Kalendari</h2><p>Kad povežete kalendare, sajt na svakih 15 minuta čita zauzete noći, a Booking i Airbnb čitaju vaše sa sajta.</p>
+        {kalendari.map(([k, n, o]) => <form class="pol" data-kal={k}><label for={`k-${k}`}>{n} link za kalendar (.ics)</label><div class="red"><input id={`k-${k}`} type="url" inputmode="url" placeholder="https://" maxlength="600" autocomplete="off" /><button class="btn" type="submit">Povežite</button><button class="obr" type="button" data-ukloni hidden>Uklonite</button></div><p data-opis={o}>{o}</p></form>)}
+        <div class="pol"><label for="nas">Link vašeg sajta, za Booking i Airbnb</label><div class="red"><input id="nas" readonly /><button class="btn" id="kopiraj" type="button">Kopirajte</button></div><p>Ovaj link dodajte na Booking-u i Airbnb-u kao uvoz kalendara. U njemu su samo zauzete noći, bez podataka o gostima.</p></div></section>
+    </div>
+    <noscript><p class="opo">Za panel je potreban JavaScript.</p></noscript>
+  </main>
+  <script src="../../scripts/panel.ts"></script>
+</Osnova>

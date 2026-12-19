@@ -1,0 +1,37 @@
+---
+import "../styles/osnova.css";
+import "../styles/pocetna.css";
+import Osnova from "../layouts/Osnova.astro";
+import Zaglavlje from "./Zaglavlje.astro";
+import Naslovna from "./Naslovna.astro";
+import Rezervacija from "./Rezervacija.astro";
+import Sobe from "./Sobe.astro";
+import Sadrzaj from "./Sadrzaj.astro";
+import Svetlo from "./Svetlo.astro";
+import Utisci from "./Utisci.astro";
+import Lokacija from "./Lokacija.astro";
+import Pitanja from "./Pitanja.astro";
+import Podnozje from "./Podnozje.astro";
+import { copy, type Lang } from "../lib/copy";
+import { podaci } from "../lib/shema";
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+---
+<Osnova lang={lang} title={c.title} description={c.desc} path={lang === "sr" ? "/" : "/en/"} alt={{ sr: "/", en: "/en/" }} schema={podaci(lang)} live>
+  <div id="strana" class="sg" data-th="0">
+    <a class="skok" href="#rez">{c.skip}</a>
+    <Zaglavlje lang={lang} />
+    <main>
+      <Naslovna lang={lang} />
+      <Rezervacija lang={lang} />
+      <Sobe lang={lang} />
+      <Sadrzaj lang={lang} />
+      <Svetlo lang={lang} />
+      <Utisci lang={lang} />
+      <Lokacija lang={lang} />
+      <Pitanja lang={lang} />
+    </main>
+    <Podnozje lang={lang} />
+  </div>
+  <script src="../scripts/pocetna.ts"></script>
+</Osnova>

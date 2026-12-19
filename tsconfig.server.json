@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2023"], "types": ["@cloudflare/workers-types"], "strict": true, "noUncheckedIndexedAccess": true, "noEmit": true, "skipLibCheck": true, "allowImportingTsExtensions": true },
+  "include": ["functions/**/*.ts", "server/**/*.ts", "src/lib/ponuda.ts", "src/lib/datumi.ts", "src/lib/jezik.ts", "src/lib/copy.ts"]
+}

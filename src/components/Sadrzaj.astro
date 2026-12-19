@@ -1,0 +1,17 @@
+---
+import { copy, type Lang } from "../lib/copy";
+import { slike } from "../lib/slike";
+import Slika from "./Slika.astro";
+import Ivica from "./Ivica.astro";
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang], n = c.words.length;
+const rec = (x: string, i: number) => x + (i < n - 1 ? "," : ".");
+---
+<section id="sadrzaj" class="sg pin" data-pin="sadrzaj">
+  <div class="stg"><div class="w sdw">
+    <h2>{c.w_h}</h2>
+    <p class="reci" id="reci"><span class="wl">{c.words.slice(0, 6).map((x, i) => <Fragment><span class="wd">{rec(x, i)}</span>{" "}</Fragment>)}</span> <span class="wl">{c.words.slice(6).map((x, i) => <Fragment><span class="wd">{rec(x, i + 6)}</span>{" "}</Fragment>)}<span class="wd hl">{c.w_end}</span></span></p>
+    <div class="wr">{c.photos.map((p) => <div><div class="win"><Slika src={slike[p.id]!} alt={p.alt} widths={[320, 480, 800]} sizes="(max-width: 860px) 60vw, 400px" /></div><div class="sill"></div></div>)}</div>
+  </div></div>
+  <Ivica class="edb" />
+</section>

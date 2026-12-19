@@ -1,4 +1,23 @@
+# Svi pretraživači i AI alati su dobrodošli
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /kalendar/
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /kalendar/
 
 Sitemap: https://apartmandragicevic.com/sitemap.xml

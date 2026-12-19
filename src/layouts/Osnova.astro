@@ -1,0 +1,49 @@
+---
+import "../styles/osnova.css";
+import type { Lang } from "../lib/copy";
+import { SITE } from "../lib/ponuda";
+interface Props { lang: Lang; title: string; description: string; path: string; alt?: { sr: string; en: string }; schema?: object; live?: boolean; noindex?: boolean }
+const { lang, title, description, path, alt, schema, live = false, noindex = false } = Astro.props;
+const og = `${SITE}/og/apartman-dragicevic-${lang}.jpg`;
+// Pre prvog crtanja: da li uključujemo scene vezane za skrol (dovoljno visok ekran i bez "smanji animacije")
+const rano = 'if(innerHeight>=520&&innerHeight<=2200&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("live")';
+---
+<!doctype html>
+<html lang={lang === "sr" ? "sr-Latn" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <Fragment>
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <link rel="canonical" href={SITE + path} />
+    </Fragment>}
+    {alt && <Fragment><link rel="alternate" hreflang="sr" href={SITE + alt.sr} /><link rel="alternate" hreflang="en" href={SITE + alt.en} /><link rel="alternate" hreflang="x-default" href={SITE + alt.sr} /></Fragment>}
+    <link rel="preload" href="/fontovi/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontovi/mona-sans-sr.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#D8C3A0" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {!noindex && <Fragment>
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Apartman Dragićević" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={SITE + path} />
+      <meta property="og:locale" content={lang === "sr" ? "sr_RS" : "en_US"} />
+      <meta property="og:locale:alternate" content={lang === "sr" ? "en_US" : "sr_RS"} />
+      <meta property="og:image" content={og} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={title} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </Fragment>}
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />}
+    {live && <script is:inline set:html={rano} />}
+  </head>
+  <body><slot /></body>
+</html>
