@@ -100,7 +100,7 @@ export function zapocniRezervaciju({ doElementa, promena }: Veza) {
   function ucitajProveru() {
     if (location.hostname === "localhost" || proveraPocela) return; proveraPocela = true;
     const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
-    s.onload = () => { proveraId = window.turnstile!.render(id("provera"), { sitekey: TURNSTILE, action: "rezervacija", appearance: "interaction-only", language: lang === "sr" ? "sr-ba" : "en", callback: (t: string) => { provera = t; }, "expired-callback": () => { provera = ""; }, "error-callback": () => { provera = ""; return true; } }); };
+    s.onload = () => { proveraId = window.turnstile!.render(id("provera"), { sitekey: TURNSTILE, action: "rezervacija", theme: "light", appearance: "interaction-only", language: lang === "sr" ? "sr-ba" : "en", callback: (t: string) => { provera = t; }, "expired-callback": () => { provera = ""; }, "error-callback": () => { provera = ""; return true; } }); };
     document.head.append(s);
   }
   const sacekajProveru = async () => { if (!proveraPocela) return; for (let i = 0; i < 40 && !provera; i++) await new Promise((r) => setTimeout(r, 200)); };
@@ -115,10 +115,11 @@ export function zapocniRezervaciju({ doElementa, promena }: Veza) {
     saljemo = true; posalji.setAttribute("aria-busy", "true"); posalji.textContent = L.saljem; let greska = "greska";
     try {
       await sacekajProveru();
+      if (proveraPocela && !provera && id("provera").offsetHeight > 20) throw "kvadratic"; // Cloudflare traži da gost sam označi polje
       const { ok, j } = await posaljiJson("/api/rezervacija", { from: od, to: doo, guests: osoba, name: vrednost("name"), phone: vrednost("phone"), email: vrednost("email"), lang, website: vrednost("sajt"), provera });
       if (ok) { kljuc = String(j.kljuc); zapamti(kljuc); primi(j.termin as Termin); greska = ""; } else if (typeof j.greska === "string") greska = j.greska;
-    } catch { /* nema mreže */ }
-    saljemo = false; posalji.removeAttribute("aria-busy"); posalji.textContent = natpis; provera = ""; if (proveraId) window.turnstile?.reset(proveraId);
+    } catch (x) { if (x === "kvadratic") greska = x; }
+    saljemo = false; posalji.removeAttribute("aria-busy"); posalji.textContent = natpis; provera = ""; if (proveraId && greska !== "kvadratic") window.turnstile?.reset(proveraId);
     if (greska) { obavest = L.greske[greska as keyof typeof L.greske] ?? L.greske.greska; if (greska === "zauzeto") { await ucitaj(); od = doo = ""; } osvezi(); if (poruka.getBoundingClientRect().top < 110) doElementa(poruka, 30); return; }
     kartica.focus({ preventScroll: true }); if (kartica.getBoundingClientRect().top < 110) doElementa(kartica, 46);
   });
