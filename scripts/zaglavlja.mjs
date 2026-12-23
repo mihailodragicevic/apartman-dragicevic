@@ -42,7 +42,7 @@ ${trajno}
 /logo.svg
   Cache-Control: public, max-age=2592000
 
-/logo-tamni.svg
+/znak.svg
   Cache-Control: public, max-age=2592000
 
 /panel/*

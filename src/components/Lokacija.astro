@@ -6,11 +6,14 @@ import Slika from "./Slika.astro";
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang];
 ---
-<section id="lokacija" class="sg">
-  <div class="w sek">
-    <div class="two lok"><div><h2 class="h h2">{c.o_h}</h2><p>{c.o_p}</p><a class="link" href={MAPA} rel="noopener">{c.o_b}</a></div>
-      <div data-v><div class="win"><Slika src={slike.ulaz!} alt={c.alt_dvoriste} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" /><div class="sh rise" aria-hidden="true"></div></div><div class="sill"></div></div></div>
-    <div class="rdw"><div class="rd" aria-hidden="true"><span class="road"></span><span class="car"></span></div>
-      <ul class="st5">{c.dist.map((d) => <li><b>{d.n}</b><span>{d.t}</span></li>)}</ul></div>
+<section id="lokacija">
+  <div class="w two lok">
+    <div class="lkf"><Slika src={slike.ulaz!} alt={c.alt_dvoriste} class="zo" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 46vw" /></div>
+    <div>
+      <h2 class="h h2">{c.o_h}</h2>
+      <p class="vel">{c.o_p}</p>
+      <div class="rdw"><i class="rd" aria-hidden="true"></i><ul class="ds">{c.dist.map((d) => <li><b>{d.n}</b><span>{d.t}</span></li>)}</ul></div>
+      <a class="btn obr" href={MAPA} rel="noopener">{c.o_b}</a>
+    </div>
   </div>
 </section>

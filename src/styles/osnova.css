@@ -1,35 +1,33 @@
-/* Pismo: dva mala fajla, samo slova koja sajt koristi */
-@font-face{font-family:"Mona Sans";src:url("/fontovi/mona-sans.woff2") format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00BB,U+00D7,U+00DF,U+00E4,U+00E9,U+00F6,U+00FC,U+2013,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC}
-@font-face{font-family:"Mona Sans";src:url("/fontovi/mona-sans-sr.woff2") format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0106-0107,U+010C-010D,U+0110-0111,U+0160-0161,U+017D-017E}
-@font-face{font-family:"Mona rezerva";src:local("Arial");size-adjust:104%;ascent-override:92%;descent-override:23%;line-gap-override:0%}
-
-@property --li{syntax:"<color>";inherits:true;initial-value:#FFD21F}
+/* Pismo: dva mala fajla, samo slova koja sajt koristi. Optička veličina se sama prilagođava veličini teksta */
+@font-face{font-family:"Bricolage";src:url("/fontovi/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00BB,U+00D7,U+00DF,U+00E4,U+00E9,U+00F6,U+00FC,U+2013,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC}
+@font-face{font-family:"Bricolage";src:url("/fontovi/bricolage-sr.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0106-0107,U+010C-010D,U+0110-0111,U+0160-0161,U+017D-017E}
+@font-face{font-family:"Bricolage rezerva";src:local("Arial");size-adjust:103.5%;ascent-override:89.9%;descent-override:26.1%;line-gap-override:0%}
 
 /* Osnova je u sloju, pa je stilovi pojedinih strana uvek nadjačaju, bez obzira na redosled */
 @layer osnova{
-/* 60% pesak, 30% maslina, 10% žuta */
-:root{--ik:#2A2C16;--pesak:#D8C3A0;--maslina:#5B5E3C;--zuta:#FFD21F;--li:#FFD21F;--led:#FF8A2B;--gl:#FFD9A6;--sel:var(--li);--so:#777A52;--wo:#B5AC83;--w0:#FFF3D6;--w1:#F7E8C6;--w2:#EFDFBB;--w3:#FFF7E2;--w4:#F3E3BF;interpolate-size:allow-keywords}
-.sg{--bg:#D8C3A0;--fg:#2A2C16;--mu:#4A4C2C;--ln:#5B5E3C;--sl:#9A9C70;--gp:#3C3E26;--hb:#3C3E26;--hf:var(--li);background-color:var(--bg);color:var(--fg)}
-.sd{--bg:#5B5E3C;--fg:#FFF8E6;--mu:#EFE6CE;--ln:#8B8E64;--sl:#85885E;--gp:#3C3E26;--hb:var(--li);--hf:#2A2C16;background-color:var(--bg);color:var(--fg)}
+/* krem podloga, bež površine, narandžasta samo za akcente */
+:root{--krem:#FBF6EE;--bez:#F1E6D4;--bez2:#E6D5BB;--pesak:#D8C2A0;--ik:#3B2A1E;--mu:#6B5241;--nar:#EC8037;--nart:#9E4A1A;--narsv:#F9DCC4;interpolate-size:allow-keywords}
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--maslina);font-family:"Mona Sans","Mona rezerva","Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:110px}
+body{margin:0;background:var(--krem);color:var(--ik);font-family:"Bricolage","Bricolage rezerva","Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}fieldset{border:0;min-width:0}
-a{color:inherit}button,input{font:inherit;border-radius:0}button{cursor:pointer;color:inherit}button:disabled{cursor:default}
+a{color:var(--nart)}a:hover{color:var(--ik)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
 img{display:block}address{font-style:normal}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #FFF9E3;outline-offset:3px}
-.sg :focus-visible,.onli :focus-visible,.hdt :focus-visible{outline-color:#2A2C16}
-.sd :focus-visible{outline-color:#FFF9E3}.sd .sg :focus-visible{outline-color:#2A2C16}
+:focus-visible{outline:3px solid var(--ik);outline-offset:3px}
+label:has(input:focus-visible){outline:3px solid var(--ik);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skok{position:absolute;left:12px;top:-80px;z-index:50;padding:14px 20px;background:var(--ik);color:#FFF8E6;font-weight:650}.skok:focus{top:12px}
-.h{font-stretch:125%;font-weight:680;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
-.w{max-width:1440px;margin:0 auto;padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)}
-.btn{display:flex;align-items:center;justify-content:center;border:0;background:var(--li);color:var(--ik);font-weight:650;text-decoration:none;transition:font-stretch .35s,background-color .2s}
-.btn:hover{font-stretch:125%}
-.link{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.skok{position:absolute;left:12px;top:-80px;z-index:50;padding:14px 22px;border-radius:999px;background:var(--ik);color:var(--krem);font-weight:650;text-decoration:none}.skok:focus{top:12px;color:var(--krem)}
+.w{max-width:1320px;margin:0 auto;padding-left:clamp(20px,4.5vw,64px);padding-right:clamp(20px,4.5vw,64px)}
+.h{margin:0;font-weight:720;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.h2{font-size:clamp(40px,4.8vw,70px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--nar);color:var(--ik);font-weight:680;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.btn:hover{background:var(--ik);color:var(--krem)}.btn:active{transform:scale(.96)}
+.obr{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ik);font-weight:600}.obr:hover{box-shadow:none}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .linkb{min-height:48px;padding:0;border:0;background:transparent;font-weight:600;text-decoration:underline;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 }

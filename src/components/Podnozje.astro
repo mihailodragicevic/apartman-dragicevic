@@ -12,19 +12,19 @@ const ikone = [
   [siInstagram, INSTAGRAM, c.ikone.instagram],
 ] as const;
 ---
-<footer class="sd">
-  <div class="w">
-    <div class="lnc" data-v><p class="ln wi2 nw" data-np>{c.b_h}</p><a class="btn b66" href="#rez">{c.cta1}</a></div>
+<footer class="ft">
+  <div class="ftk"><div class="w">
+    <div class="lnc"><div class="sn" aria-hidden="true"><i class="sun"></i></div><p class="gn">{c.b_h}</p><a class="btn vel" href="#rez">{c.cta1}</a></div>
     <div class="fkt">
-      <a class="flg" href="#vrh"><img src="/logo.svg" alt="Apartman Dragićević" width="307" height="215" loading="lazy" /></a>
+      <a class="flg" href="#vrh"><img src="/znak.svg" alt="Apartman Dragićević" width="307" height="215" loading="lazy" /></a>
       <address class="fkl">Apartman Dragićević<br />Pavla Orlovića 11<br />15350 Bogatić</address>
       <div class="fkl">
         <p><a href={`tel:${TELEFON}`}>{TELEFON_PRIKAZ}</a></p>
         <p><!--email_off--><a href={`mailto:${EMAIL}`}>{EMAIL}</a><!--/email_off--></p>
-        <ul class="ikn" aria-label={c.a_contact}>{ikone.map(([ik, href, naziv]) => <li><a href={href} rel={href.startsWith("https") ? "noopener" : undefined} aria-label={naziv} title={naziv}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d={ik.path}></path></svg></a></li>)}</ul>
+        <ul class="ikn" aria-label={c.a_contact}>{ikone.map(([ik, href, naziv]) => <li><a href={href} rel={href.startsWith("https") ? "noopener" : undefined} aria-label={naziv} title={naziv}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d={ik.path}></path></svg></a></li>)}</ul>
       </div>
       <div class="fkl fos"><p><a href={lang === "sr" ? "/privatnost/" : "/en/privacy/"}>{c.privA}</a></p><p>{c.b_by} <a href={`https://mihailodev.com/${lang}`} rel="noopener">MihailoDev</a></p></div>
     </div>
-  </div>
+  </div></div>
 </footer>
-<div id="traka" class="sd" hidden data-od={c.bar1} data-za={c.per} data-izaberite={c.cta1}><span><b>{c.bar1}</b><span>{c.per}</span></span><a class="btn" href="#rez">{c.cta1}</a></div>
+<div id="traka" hidden data-od={c.bar1} data-za={c.per} data-izaberite={c.cta1}><span><b>{c.bar1}</b><span>{c.per}</span></span><a class="btn" href="#rez">{c.cta1}</a></div>

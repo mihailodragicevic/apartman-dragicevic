@@ -18,7 +18,7 @@ const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang];
 ---
 <Osnova lang={lang} title={c.title} description={c.desc} path={lang === "sr" ? "/" : "/en/"} alt={{ sr: "/", en: "/en/" }} schema={podaci(lang)} live>
-  <div id="strana" class="sg" data-th="0">
+  <div id="strana">
     <a class="skok" href="#rez">{c.skip}</a>
     <Zaglavlje lang={lang} />
     <main>

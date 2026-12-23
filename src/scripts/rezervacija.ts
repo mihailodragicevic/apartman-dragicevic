@@ -27,39 +27,47 @@ export function zapocniRezervaciju({ doElementa, promena }: Veza) {
   const iskljucen = (d: string) => d < dnes || (!slobodno(d) && !(bira() && od && !doo && d > od && prolazi(od, d)));
 
   /* ---------- kalendar ---------- */
-  const celije = Array.from({ length: 42 }, (_, i) => {
-    const b = document.createElement("button"); b.type = "button"; b.style.setProperty("--d", ((i * 37) % 42) * 22 + "ms");
-    b.append(document.createElement("span"), document.createElement("span")); (b.lastChild as HTMLElement).className = "cl"; return b;
-  });
-  dani.replaceChildren(...celije);
+  const tiho = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const anim = (e: Element | null, k: Keyframe[], o: KeyframeAnimationOptions) => { if (e && !tiho()) e.animate(k, { easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards", ...o }); };
+  const omotaci = Array.from({ length: 42 }, () => { const d = document.createElement("div"); d.append(document.createElement("i")); return d; });
+  const celije = omotaci.map((d) => { const b = document.createElement("button"); b.type = "button"; d.append(b); return b; });
+  dani.replaceChildren(...omotaci);
+  let nacrtanMesec = -1, imaoKraj = "";
 
   function crtaj() {
     const a = dan(dnes), prvi = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + mesec, 1)), m = prvi.getUTCMonth();
-    const od0 = mesec ? prvi.toISOString().slice(0, 10) : dnes, start = dodaj(od0, -uNedelji(od0));
+    const od0 = prvi.toISOString().slice(0, 10), start = dodaj(od0, -uNedelji(od0));
     const kraj = doo || (od && nad > od && prolazi(od, nad) ? nad : "");
     const svi = celije.map((_, i) => dodaj(start, i)), mes = (d: string) => dan(d).getUTCMonth();
-    const tab = [kursor, od].find((d) => d && svi.includes(d) && !iskljucen(d)) || svi.find((d) => mes(d) === m && !iskljucen(d)) || svi.find((d) => !iskljucen(d));
-    const zadnji = mes(svi[41]!);
-    id("mesec").textContent = mesec || zadnji === m ? `${L.m[m]} ${prvi.getUTCFullYear()}` : L.m[m] + L.and + L.m[zadnji];
+    const tab = [kursor, od].find((d) => d && svi.includes(d) && mes(d) === m && !iskljucen(d)) || svi.find((d) => mes(d) === m && !iskljucen(d));
+    id("mesec").textContent = `${L.m[m]} ${prvi.getUTCFullYear()}`;
     const gotovo = !!termin && termin.stanje !== "ceka" && termin.stanje !== "potvrdjeno";
     svi.forEach((d, i) => {
       const b = celije[i]!, prosao = d < dnes, zauzet = !prosao && !slobodno(d) && !(termin && !gotovo && d >= od && d < doo), A = !gotovo && d === od, B = !gotovo && d === kraj;
-      const upaljen = !gotovo && (A || !!(od && kraj && d > od && d < kraj)), drugi = mesec > 0 && mes(d) !== m;
-      b.className = ["cell", "n" + ((i * 29) % 5), prosao ? "prosao" : upaljen ? "upaljen" : zauzet ? "zauzet" : drugi ? "drugi" : "", B ? "kraj" : "", upaljen && termin?.stanje === "ceka" ? "cuva" : ""].filter(Boolean).join(" ");
-      b.dataset.d = d; b.disabled = iskljucen(d) || !bira(); b.tabIndex = d === tab ? 0 : -1;
+      const traka = !gotovo && !!(od && kraj && d >= od && d <= kraj), van = mes(d) !== m;
+      omotaci[i]!.className = ["cel", van ? "van" : "", traka ? "u" : "", traka && A ? "p" : "", traka && B ? "k" : "", traka && termin?.stanje === "ceka" ? "cuva" : ""].filter(Boolean).join(" ");
+      b.className = ["dan", prosao ? "prosao" : zauzet && !traka ? "zauzet" : "", A || B ? "kraj" : ""].filter(Boolean).join(" ");
+      b.dataset.d = d; b.disabled = van || iskljucen(d) || !bira(); b.tabIndex = d === tab ? 0 : -1;
       b.setAttribute("aria-pressed", String(A || (B && !!doo)));
       b.setAttribute("aria-label", `${L.full(d)}, ${A ? L.arr : B && doo ? L.dep : prosao ? L.past : zauzet ? L.occ : L.fre}`);
-      const broj = dan(d).getUTCDate(); b.firstChild!.textContent = broj + (broj === 1 || i === 0 ? L.dot + L.ms[mes(d)] : "");
-      b.lastChild!.textContent = A ? L.cell[0]! : B ? L.cell[1]! : "";
+      b.textContent = String(dan(d).getUTCDate());
     });
+    // nedelja koja je cela u sledećem mesecu ne zauzima prostor
+    for (let r = 0; r < 6; r++) { const prazan = svi.slice(r * 7, r * 7 + 7).every((d) => mes(d) !== m); omotaci.slice(r * 7, r * 7 + 7).forEach((o) => { o.hidden = prazan; }); }
     pre.disabled = mesec === 0; sle.disabled = mesec >= MESECI_UNAPRED - 1;
+    // talas kad se promeni mesec, traka koja se puni dan po dan kad gost izabere odlazak
+    if (nacrtanMesec >= 0 && nacrtanMesec !== mesec) celije.forEach((c, i) => anim(c, [{ transform: "scale(.5)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, delay: (i % 7) * 16 + Math.floor(i / 7) * 36 }));
+    nacrtanMesec = mesec;
+    if (doo && doo !== imaoKraj && bira()) { [...dani.querySelectorAll(".cel.u > i")].forEach((e, i) => anim(e, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 360, delay: i * 45 })); skok(doo); }
+    imaoKraj = doo;
   }
+  const skok = (d: string) => anim(dani.querySelector(`[data-d="${d}"]`), [{ transform: "scale(.7)" }, { transform: "scale(1.12)", offset: 0.55 }, { transform: "none" }], { duration: 480, easing: "ease-out" });
   const izaberi = (d: string) => {
     if (!bira()) return; obavest = "";
     if (od && !doo && d > od) {
       if (!prolazi(od, d)) { obavest = L.jump; od = d; } else if (brojNoci(od, d) > NAJVISE_NOCI) obavest = L.dugo; else doo = d;
     } else { od = d; doo = ""; }
-    nad = ""; kursor = d; osvezi();
+    nad = ""; kursor = d; osvezi(); if (!doo) skok(od);
   };
   dani.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLButtonElement>("button"); if (b && !b.disabled) izaberi(b.dataset.d!); });
   const prelaz = (e: Event) => { const b = (e.target as Element).closest?.("button"); if (b && bira() && od && !doo && nad !== b.dataset.d) { nad = b.dataset.d!; crtaj(); } };
@@ -130,6 +138,8 @@ export function zapocniRezervaciju({ doElementa, promena }: Veza) {
     termin = t; od = t.od; doo = t.do; osoba = t.osoba; pomak = t.sada - Date.now(); sigurno = false;
     mesec = Math.max(0, pomeraj(od)); clearInterval(sat); if (t.stanje === "ceka") sat = window.setInterval(otkucaj, 1000);
     crtajStanje(); osvezi();
+    const krug = id("sati"); anim(krug, [{ strokeDashoffset: "339.3" }, { strokeDashoffset: krug.style.strokeDashoffset }], { duration: 1500 });
+    [...kartica.children].forEach((e, i) => anim(e, [{ transform: "translateY(22px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 620, delay: 120 + i * 90 }));
   }
   let poslednjaProvera = Date.now();
   function otkucaj() {
@@ -139,7 +149,7 @@ export function zapocniRezervaciju({ doElementa, promena }: Veza) {
   }
   function sati() {
     const t = termin!, jos = Math.max(0, t.istice - Date.now() - pomak), h = t.stanje === "potvrdjeno" ? CUVANJE_SATI : t.stanje === "ceka" ? jos / 36e5 : 0, s = Math.floor(jos / 1000);
-    id("sati").querySelectorAll("i").forEach((e, i) => { e.style.transform = `translateY(${-Math.round(stegni(h - i) * 101)}%)`; });
+    id("sati").style.strokeDashoffset = (339.3 * (1 - stegni(h / CUVANJE_SATI))).toFixed(1);
     id("stOstalo").textContent = t.stanje === "ceka" ? L.left(Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60) : L.leftH[t.stanje];
   }
   function crtajStanje() {

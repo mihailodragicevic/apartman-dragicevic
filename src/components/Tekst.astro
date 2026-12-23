@@ -7,6 +7,6 @@ interface Props { lang: Lang; title: string; description: string; path: string; 
 const p = Astro.props, kuci = p.lang === "sr" ? "/" : "/en/";
 ---
 <Osnova {...p}>
-  <header class="mas vrh"><a href={kuci}><img src="/logo.svg" alt="Apartman Dragićević" width="307" height="215" /></a><a href={kuci}>{p.lang === "sr" ? "Nazad na sajt" : "Back to the site"}</a></header>
+  <header class="mas vrh"><a href={kuci}><img src="/znak.svg" alt="Apartman Dragićević" width="307" height="215" /></a><a href={kuci}>{p.lang === "sr" ? "Nazad na sajt" : "Back to the site"}</a></header>
   <main class="tx"><slot /></main>
 </Osnova>

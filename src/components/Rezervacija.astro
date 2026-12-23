@@ -5,42 +5,48 @@ import { CENA } from "../lib/ponuda";
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang], L = jezici[lang];
 const polja = [["name", "text", "name", c.fname, c.err1, undefined], ["phone", "tel", "tel", c.ftel, c.err2, "tel"], ["email", "email", "email", c.fmail, c.err3, "email"]] as const;
+const strelica = (d: string) => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"></path></svg>`;
 ---
-<section id="rez" class="sd">
+<section id="rez">
   <div class="w">
-    <div class="rzh"><h2 class="h h2">{c.q_h}</h2><p>{c.q_p}</p></div>
-    <div class="bk">
-      <div class="kal" id="kalendar" data-v tabindex="-1">
-        <div class="klh"><h3 id="mesec" aria-live="polite">&nbsp;</h3><div><button class="str" id="mPre" type="button" aria-label={c.a_mprev} disabled><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 3l-8 8 8 8"></path></svg></button><button class="str" id="mSle" type="button" aria-label={c.a_mnext}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 3l8 8-8 8"></path></svg></button></div></div>
+    <div class="rzh">
+      <h2 class="h h2">{c.q_h}</h2>
+      <ol class="kor">{c.steps.map((s, i) => <li><span>{i + 1}</span><p><b>{s.h}.</b> {s.p}</p></li>)}</ol>
+    </div>
+    <div class="rz">
+      <div class="kal" id="kalendar" tabindex="-1">
+        <div class="klh"><h3 id="mesec" aria-live="polite">&nbsp;</h3><div><button class="str" id="mPre" type="button" aria-label={c.a_mprev} disabled set:html={strelica("M15 5l-7 7 7 7")}></button><button class="str" id="mSle" type="button" aria-label={c.a_mnext} set:html={strelica("M9 5l7 7-7 7")}></button></div></div>
+        <p class="mu" id="uputstvo">{L.hint[0]}</p>
+        <ul class="leg"><li><i></i>{c.lg1}</li><li><i class="z"></i>{c.lg2}</li><li><i class="v"></i>{c.lg3}</li></ul>
         <div class="cw cwh" aria-hidden="true">{L.h.map((h) => <span>{h}</span>)}</div>
-        <div class="cw" id="dani" role="group" aria-label={c.a_cal}>{Array.from({ length: 42 }, (_, i) => <span class={`cell n${(i * 29) % 5}`}></span>)}</div>
+        <div class="cw" id="dani" role="group" aria-label={c.a_cal}></div>
         <noscript><p class="por">{c.noscript}</p></noscript>
-        <div class="leg"><span><i></i>{c.lg1}</span><span><i class="z"></i>{c.lg2}</span><span><i class="v"></i>{c.lg3}</span></div>
       </div>
-      <div id="podaci" class="sg">
+      <div id="podaci">
         <form id="forma" novalidate>
-          <fieldset><legend>{c.q1}</legend><div class="gls">{[1, 2, 3, 4].map((n) => <label class="gl"><input type="radio" name="guests" value={n} checked={n === 2} aria-label={L.g(n)} />{n}</label>)}</div></fieldset>
-          <div class="cr"><p class="uk"><span id="ukupno">{L.num(CENA[2]!)}</span> <small>RSD</small></p><p class="rac" id="racun">{L.one(L.g(2))}</p></div>
-          <div class="cr dts"><div><p>{c.arr}, {c.arrT}</p><p id="dOd">{L.none[0]}</p></div><div><p>{c.dep}, {c.depT}</p><p id="dDo">{L.none[1]}</p></div></div>
-          <p class="por" id="poruka" role="status" hidden><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M10 3v10M10 16.5v3"></path></svg><span></span></p>
-          <div class="cr prz" id="prazno"><p id="uputstvo">{L.hint[0]}</p><p>{c.incl} {c.kids}</p></div>
+          <fieldset><legend>{c.q1}</legend><div class="gls">{[1, 2, 3, 4].map((n) => <label class="gl"><input type="radio" name="guests" value={n} checked={n === 2} aria-label={L.g(n)} />{n}</label>)}</div><p class="mu sm">{c.kids}</p></fieldset>
+          <div class="dts"><div><p>{c.arr}, {c.arrT}</p><p id="dOd">{L.none[0]}</p></div><div><p>{c.dep}, {c.depT}</p><p id="dDo">{L.none[1]}</p></div></div>
+          <div class="uk"><div><p class="mu sm">{L.tot}</p><p class="cn"><span id="ukupno">{L.num(CENA[2]!)}</span> <small>RSD</small></p></div><p class="mu sm" id="racun">{L.one(L.g(2))}</p></div>
+          <p class="por" id="poruka" role="status" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v8M12 18v.5"></path></svg><span></span></p>
+          <p class="mu sm" id="prazno">{c.incl}</p>
           <div class="pol" id="polja" hidden>
             {polja.map(([n, t, ac, lab, err, im]) => <div><label for={`f-${n}`}>{lab}</label><input id={`f-${n}`} name={n} type={t} inputmode={im} autocomplete={ac} maxlength="120" aria-describedby={`g-${n}`} /><p class="gre" id={`g-${n}`} hidden>{err}</p></div>)}
             <div class="med" aria-hidden="true"><label for="f-sajt">{c.honey}</label><input id="f-sajt" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
             <div id="provera"></div>
             <button class="btn sal" id="posalji" type="submit">{c.send}</button>
-            <p class="nap">{c.sendn} {c.priv} <a href={lang === "sr" ? "/privatnost/" : "/en/privacy/"}>{c.privA}</a></p>
+            <p class="mu sm">{c.sendn} {c.priv} <a href={lang === "sr" ? "/privatnost/" : "/en/privacy/"}>{c.privA}</a></p>
           </div>
         </form>
         <div id="stanje" tabindex="-1" role="status" hidden>
-          <h3 class="h" id="stNaslov"></h3>
+          <div class="stg">
+            <svg class="krug" width="112" height="112" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"></circle><circle id="sati" cx="60" cy="60" r="54"></circle></svg>
+            <div><h3 id="stNaslov"></h3><p class="jos" id="stOstalo" aria-live="off"></p><p class="mu sm" id="stNap"></p></div>
+          </div>
           <p id="stOpis"></p>
-          <div><div class="sati" id="sati" aria-hidden="true">{Array.from({ length: 12 }, () => <span><i></i></span>)}</div><p id="stOstalo" aria-live="off"></p><p id="stNap"></p></div>
-          <p class="cr" id="stZbir"></p>
-          <div class="sta"><a class="btn" id="stA" href="#rez"></a><button class="linkb" id="stB" type="button"></button></div>
+          <p class="zb" id="stZbir"></p>
+          <div class="sta"><a class="btn" id="stA" href="#rez"></a><button class="btn obr" id="stB" type="button"></button></div>
         </div>
       </div>
     </div>
-    <ol class="st3">{c.steps.map((s, i) => <li><h3><span>{i + 1}</span>{s.h}</h3><p>{s.p}</p></li>)}</ol>
   </div>
 </section>

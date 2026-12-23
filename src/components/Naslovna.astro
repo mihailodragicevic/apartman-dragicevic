@@ -1,30 +1,22 @@
 ---
-import { getImage } from "astro:assets";
 import { copy, type Lang } from "../lib/copy";
-import { slike, led } from "../lib/slike";
+import { jezici } from "../lib/jezik";
+import { CENA } from "../lib/ponuda";
+import { slike } from "../lib/slike";
 import Slika from "./Slika.astro";
-import Ivica from "./Ivica.astro";
 const { lang } = Astro.props as { lang: Lang };
-const c = copy[lang];
-const W = [360, 540, 720, 1080], S = "(max-width: 860px) 260px, 490px";
-// ostale tri boje se učitavaju tek kad gost pređe preko dugmića
-const boje = await Promise.all(led.slice(1).map(async (src) => { const a = await getImage({ src, widths: W, sizes: S, format: "avif", quality: 50 }); return { src: a.src, srcset: a.srcSet.attribute }; }));
-const imena = [c.l0, c.l1, c.l2, c.l3];
+const c = copy[lang], L = jezici[lang];
 ---
-<section id="vrh" class="sg">
-  <div class="w hero">
-    <h1 class="h"><span class="wi">{c.h1a}</span> <span class="wi">{c.h1b}</span></h1>
-    <div class="hrt">
-      <p class="lead">{c.lead}</p>
-      <div class="hra"><a class="btn b66" href="#rez">{c.cta1}</a><a class="link" href="#sobe">{c.cta2}</a></div>
-      <p class="mut">{c.proof}</p>
-    </div>
-    <div class="hw1"><div class="win"><Slika src={slike.soba!} alt={c.alt_soba} widths={[200, 330, 500, 660]} sizes="(max-width: 860px) 44vw, 310px" eager high /><div class="sh ro ro1" aria-hidden="true"></div></div><div class="sill"></div></div>
-    <div class="h1w" id="ledProzor" data-boje={JSON.stringify(boje)} data-sizes={S}>
-      <div class="win"><Slika src={led[0]!} alt={c.alt_led} widths={W} sizes={S} eager q={50} /><div class="sh ro ro2" aria-hidden="true"></div></div><div class="sill"></div>
-      <div class="lbs" role="group" aria-label={c.a_led}>{imena.map((n, i) => <button class={`k${i}`} type="button" data-led={i} aria-pressed="false" aria-label={n}></button>)}</div>
-      <p>{c.led_hint}</p>
-    </div>
+<section id="vrh" class="w hero">
+  <div class="hrt">
+    <h1 class="h1"><span class="ln"><span class="l1">{c.h1a}</span></span><span class="ln"><span class="l2">{c.h1b}</span></span></h1>
+    <p class="lead u1">{c.lead}</p>
+    <div class="hra u2"><a class="btn vel" href="#rez">{c.cta1}</a><a class="btn obr vel" href="#sobe">{c.cta2}</a></div>
+    <ul class="prf u3"><li><b>{c.u_b}</b>{c.p1}</li><li><b>{c.u_g}</b>{c.p2}</li></ul>
   </div>
-  <Ivica class="edb" />
+  <div class="hrs">
+    <div class="luk45 hg"><Slika src={slike.soba!} alt={c.alt_soba} class="zm" widths={[360, 520, 700, 1000]} sizes="(max-width: 900px) 86vw, 44vw" eager high /></div>
+    <div class="bd"><div class="rg" aria-hidden="true"></div><p><span>{c.b_od}</span><b>{L.num(CENA[1]!)}</b><span>RSD</span></p></div>
+    <div class="px"><div class="cf"><Slika src={slike.kafa!} alt={c.photos[1]!.alt} widths={[200, 320, 460]} sizes="(max-width: 900px) 30vw, 160px" /></div></div>
+  </div>
 </section>

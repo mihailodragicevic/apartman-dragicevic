@@ -4,17 +4,19 @@ const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang];
 const meni = [["#rez", c.n_book], ["#sobe", c.n_rooms], ["#svetlo", c.n_light], ["#utisci", c.n_rev], ["#lokacija", c.n_loc], ["#pitanja", c.n_faq]] as const;
 ---
-<header id="zaglavlje" class="sg hdt">
-  <div class="w hdr">
-    <a class="logo" href="#vrh"><img class="lgs" src="/logo.svg" alt="Apartman Dragićević" width="307" height="215" /><img class="lgt" src="/logo-tamni.svg" alt="" width="307" height="215" /></a>
-    <nav class="nv" aria-label={c.a_nav}>{meni.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
-    <div class="hdd">
-      <div class="lng" role="group" aria-label={c.a_lang}>
-        {lang === "sr" ? <Fragment><span aria-current="true">SR</span><a href="/en/" hreflang="en" lang="en" aria-label="EN, English">EN</a></Fragment> : <Fragment><a href="/" hreflang="sr" lang="sr" aria-label="SR, Srpski">SR</a><span aria-current="true">EN</span></Fragment>}
+<header id="zaglavlje">
+  <div class="w">
+    <div class="hdr">
+      <a class="logo" href="#vrh"><img src="/znak.svg" alt="Apartman Dragićević" width="307" height="215" /></a>
+      <nav class="nv" aria-label={c.a_nav}>{meni.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+      <div class="hdd">
+        <div class="lng" role="group" aria-label={c.a_lang}>
+          {lang === "sr" ? <Fragment><span aria-current="true">SR</span><a href="/en/" hreflang="en" lang="en" aria-label="EN, English">EN</a></Fragment> : <Fragment><a href="/" hreflang="sr" lang="sr" aria-label="SR, Srpski">SR</a><span aria-current="true">EN</span></Fragment>}
+        </div>
+        <a class="btn dsk" href="#rez">{c.cta}</a>
+        <button class="mbt" id="meniDugme" type="button" aria-expanded="false" aria-controls="meni" aria-label={c.a_menu}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="m" d="M4 7h16M4 12h16M4 17h16"></path><path class="x" d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
-      <a class="btn dsk" href="#rez">{c.cta}</a>
-      <button class="mbt" id="meniDugme" type="button" aria-expanded="false" aria-controls="meni" aria-label={c.a_menu}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path class="m" d="M2 6h18M2 11h18M2 16h18"></path><path class="x" d="M4 4l14 14M18 4L4 18"></path></svg></button>
     </div>
+    <nav class="mnv" id="meni" aria-label={c.a_nav} hidden>{meni.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
   </div>
-  <nav class="mnv w" id="meni" aria-label={c.a_nav} hidden>{meni.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
 </header>

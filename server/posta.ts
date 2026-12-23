@@ -12,7 +12,7 @@ export interface Pismo { to: string; subject: string; html: string; text: string
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const jedanRed = (s: string) => s.replace(/[\s\u00a0]+/g, " ").trim();
-const F = "font-family:'Mona Sans','Segoe UI',Arial,sans-serif";
+const F = "font-family:'Bricolage Grotesque','Segoe UI',Arial,sans-serif";
 export const doKad = (t: number, lang: Lang) => {
   const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Belgrade" }).format(t), v = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Belgrade", hour: "2-digit", minute: "2-digit" }).format(t);
   return jezici[lang].date(d) + jezici[lang].at + v;
@@ -25,18 +25,18 @@ export const raspon = (a: string, b: string, lang: Lang = "sr") => {
 
 interface Deo { lang: Lang; to: string; subject: string; upaljeno: number; natpis: string; naslov: string; uvod: string; redovi: [string, string, string?][]; dugme?: [string, string]; drugo?: [string, string]; kraj: string }
 function pismo(env: Env, d: Deo): Pismo {
-  const prozori = Array.from({ length: 12 }, (_, i) => `<td width="8%" style="padding:0 3px"><div style="height:30px;line-height:30px;font-size:0;background:${i < d.upaljeno ? "#FFD21F" : "#767952"}">&nbsp;</div></td>`).join("");
-  const red = ([a, b, href]: [string, string, string?]) => `<tr><td style="${F};width:32%;padding:12px 12px 12px 0;border-top:1px solid #E4DABF;font-size:17px;line-height:1.4;color:#4A4C2C;vertical-align:top">${esc(a)}</td><td style="${F};padding:12px 0;border-top:1px solid #E4DABF;font-size:17px;line-height:1.4;font-weight:600;color:#2A2C16;vertical-align:top">${href ? `<a href="${esc(href)}" style="color:#2A2C16">${esc(b)}</a>` : esc(b)}</td></tr>`;
+  const prozori = Array.from({ length: 12 }, (_, i) => `<td width="8%" style="padding:0 3px"><div style="height:30px;line-height:30px;font-size:0;border-radius:999px;background:${i < d.upaljeno ? "#EC8037" : "#E6D5BB"}">&nbsp;</div></td>`).join("");
+  const red = ([a, b, href]: [string, string, string?]) => `<tr><td style="${F};width:32%;padding:12px 12px 12px 0;border-top:1px solid #E6D5BB;font-size:17px;line-height:1.4;color:#6B5241;vertical-align:top">${esc(a)}</td><td style="${F};padding:12px 0;border-top:1px solid #E6D5BB;font-size:17px;line-height:1.4;font-weight:600;color:#3B2A1E;vertical-align:top">${href ? `<a href="${esc(href)}" style="color:#3B2A1E">${esc(b)}</a>` : esc(b)}</td></tr>`;
   const html = `<!doctype html><html lang="${d.lang === "sr" ? "sr-Latn" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(d.subject)}</title></head>
-<body style="margin:0;padding:0;background:#D8C3A0"><div style="display:none;max-height:0;overflow:hidden">${esc(d.uvod)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#D8C3A0"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#FFFFFF">
-<tr><td style="padding:26px 28px 28px;background:#5B5E3C"><img src="${env.SITE_URL}/email/logo.png" alt="Apartman Dragićević" width="112" height="78" style="display:block;border:0;color:#FFF8E6;${F};font-size:18px;margin:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${prozori}</tr></table><p style="${F};margin:14px 0 0;font-size:17px;line-height:1.4;color:#FFF8E6">${esc(d.natpis)}</p></td></tr>
-<tr><td style="padding:30px 28px 34px"><h1 style="${F};margin:0;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.5px;color:#2A2C16">${esc(d.naslov)}</h1><p style="${F};margin:16px 0 24px;font-size:18px;line-height:1.5;color:#2A2C16">${esc(d.uvod)}</p>
+<body style="margin:0;padding:0;background:#F1E6D4"><div style="display:none;max-height:0;overflow:hidden">${esc(d.uvod)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F1E6D4"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#FBF6EE;border-radius:28px">
+<tr><td style="padding:26px 28px 6px"><img src="${env.SITE_URL}/email/logo.png" alt="Apartman Dragićević" width="112" height="78" style="display:block;border:0;color:#3B2A1E;${F};font-size:18px;margin:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${prozori}</tr></table><p style="${F};margin:14px 0 0;font-size:17px;line-height:1.4;font-weight:600;color:#6B5241">${esc(d.natpis)}</p></td></tr>
+<tr><td style="padding:30px 28px 34px"><h1 style="${F};margin:0;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.5px;color:#3B2A1E">${esc(d.naslov)}</h1><p style="${F};margin:16px 0 24px;font-size:18px;line-height:1.5;color:#3B2A1E">${esc(d.uvod)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${d.redovi.map(red).join("")}</table>
-${d.dugme ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px"><tr><td align="center" bgcolor="#FFD21F" style="background:#FFD21F"><a href="${esc(d.dugme[1])}" style="${F};display:block;padding:20px 12px;font-size:20px;font-weight:700;color:#2A2C16;text-decoration:none">${esc(d.dugme[0])}</a></td></tr></table>` : ""}
-${d.drugo ? `<p style="${F};margin:18px 0 0;text-align:center;font-size:17px"><a href="${esc(d.drugo[1])}" style="color:#2A2C16;font-weight:600">${esc(d.drugo[0])}</a></p>` : ""}
-<p style="${F};margin:24px 0 0;font-size:16px;line-height:1.5;color:#4A4C2C">${esc(d.kraj)}</p></td></tr></table></td></tr></table></body></html>`;
+${d.dugme ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px"><tr><td align="center" bgcolor="#EC8037" style="background:#EC8037;border-radius:999px"><a href="${esc(d.dugme[1])}" style="${F};display:block;padding:20px 12px;font-size:20px;font-weight:700;color:#3B2A1E;text-decoration:none">${esc(d.dugme[0])}</a></td></tr></table>` : ""}
+${d.drugo ? `<p style="${F};margin:18px 0 0;text-align:center;font-size:17px"><a href="${esc(d.drugo[1])}" style="color:#3B2A1E;font-weight:600">${esc(d.drugo[0])}</a></p>` : ""}
+<p style="${F};margin:24px 0 0;font-size:16px;line-height:1.5;color:#6B5241">${esc(d.kraj)}</p></td></tr></table></td></tr></table></body></html>`;
   const text = [d.naslov, "", d.uvod, "", ...d.redovi.map(([a, b]) => `${a}: ${b}`), "", ...(d.dugme ? [`${d.dugme[0]}: ${d.dugme[1]}`] : []), ...(d.drugo ? [`${d.drugo[0]}: ${d.drugo[1]}`] : []), "", d.kraj, "", `Apartman Dragićević, Pavla Orlovića 11, 15350 Bogatić, ${TELEFON_PRIKAZ}`].join("\n").replace(/\u00a0/g, " ");
   return { to: d.to, subject: jedanRed(d.subject), html, text };
 }

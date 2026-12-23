@@ -1,14 +1,19 @@
 ---
 import { copy, type Lang } from "../lib/copy";
-import Ivica from "./Ivica.astro";
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang], [prva, ...ostale] = c.reviews;
+const ocena = (o: string, n: string) => { const [a, b] = n.split(", "); return { o, a, b }; };
+const ocene = [ocena(c.u_b, c.u_bn), ocena(c.u_g, c.u_gn)];
 ---
-<Ivica class="sd" />
-<section id="utisci" class="sg">
-  <div class="onli"><div class="w"><div class="rvh" data-v>
-    <div class="ocn"><p><span class="o o1 wi2 nw" data-np>{c.u_b}</span><span>{c.u_bn}</span></p><p><span class="o o2 wi2">{c.u_g}</span><span>{c.u_gn}</span></p></div>
-    <div><h2 class="h">{c.u_h}</h2><figure class="q1"><blockquote>{prva!.q}</blockquote><figcaption>{prva!.who}, {prva!.from}, {prva!.src}</figcaption></figure></div>
-  </div></div></div>
-  <div class="w qs"><div class="two">{ostale.map((r) => <figure><blockquote>{r.q}</blockquote><figcaption>{r.who}, {r.from}, {r.src}</figcaption></figure>)}</div></div>
+<section id="utisci">
+  <div class="w">
+    <div class="rvh">
+      <h2 class="h h2">{c.u_h}</h2>
+      <div class="ocn">{ocene.map((x, i) => <p class={`rt r${i}`}><b>{x.o}</b><span>{x.a}<br />{x.b}</span></p>)}</div>
+    </div>
+    <div class="rv">
+      <figure class="q1"><blockquote>{prva!.q}</blockquote><figcaption><b>{prva!.who}</b>, {prva!.from}, {prva!.src}</figcaption></figure>
+      {ostale.map((r, i) => <figure class={`dr c${i % 2}`}><blockquote>{r.q}</blockquote><figcaption><b>{r.who}</b>, {r.from}, {r.src}</figcaption></figure>)}
+    </div>
+  </div>
 </section>

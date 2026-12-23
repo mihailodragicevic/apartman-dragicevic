@@ -1,11 +1,10 @@
 ---
 import { copy, type Lang } from "../lib/copy";
-import Ivica from "./Ivica.astro";
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang];
 ---
-<section id="pitanja" class="sg">
+<section id="pitanja">
   <div class="w"><h2 class="h h2">{c.f_h}</h2>
-    <div class="two">{[0, 6].map((k) => <div>{c.faq.slice(k, k + 6).map((f, i) => <details open={k + i === 0}><summary><h3>{f.q}</h3><svg class="pl" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 2v18M2 11h18"></path></svg></summary><p>{f.a}</p></details>)}</div>)}</div></div>
-  <Ivica class="edb" />
+    <div class="two faq">{[0, 6].map((k) => <div>{c.faq.slice(k, k + 6).map((f, i) => <details open={k + i === 0}><summary><h3>{f.q}</h3><span class="pl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>{f.a}</p></details>)}</div>)}</div>
+  </div>
 </section>

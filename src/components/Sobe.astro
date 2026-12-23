@@ -5,12 +5,15 @@ import Slika from "./Slika.astro";
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang];
 ---
-<section id="sobe" class="sg pin" data-pin="sobe">
-  <div class="stg"><div class="w sek rmst">
+<section id="sobe" data-pin>
+  <div class="stg"><div class="w">
     <h2 class="h h2">{c.s_h}</h2>
-    <div class="two">
-      <div class="rmw" data-v><div class="win">{c.rooms.map((r, i) => <Slika src={slike[r.id]!} alt={r.h} class={i ? "rimg" : "rimg on"} widths={[480, 640, 900, 1200]} sizes={i ? "(max-width: 860px) 92vw, 45vw" : "(max-width: 860px) 100vw, 100vw"} />)}<div class="sh" id="roletna" aria-hidden="true"></div><div class="sh rise" aria-hidden="true"></div></div><div class="sill"></div></div>
-      <div class="rll">{c.rooms.map((r, i) => <div class={i ? undefined : "on"}><h3><button class="rm" type="button" data-soba={i} aria-expanded={i ? "false" : "true"} aria-controls={`soba-${i}`}>{r.h}</button></h3><div class="rb" id={`soba-${i}`}><div><p>{r.p}</p></div></div></div>)}</div>
+    <div class="sb">
+      <div class="rmw">{c.rooms.map((r, i) => <Slika src={slike[r.id]!} alt={r.h} class={i ? "rimg" : "rimg on"} widths={[480, 640, 900, 1200]} sizes="(max-width: 900px) 92vw, 54vw" />)}</div>
+      <div class="rll">
+        {c.rooms.map((r, i) => <div class={i ? undefined : "on"}><h3><button class="rm" type="button" data-soba={i} aria-expanded={i ? "false" : "true"} aria-controls={`soba-${i}`}>{r.h}<i aria-hidden="true"></i></button></h3><div class="rb" id={`soba-${i}`}><div><p>{r.p}</p></div></div></div>)}
+        <div class="prg" aria-hidden="true"><i></i></div>
+      </div>
     </div>
   </div></div>
 </section>

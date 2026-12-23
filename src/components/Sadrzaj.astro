@@ -2,16 +2,13 @@
 import { copy, type Lang } from "../lib/copy";
 import { slike } from "../lib/slike";
 import Slika from "./Slika.astro";
-import Ivica from "./Ivica.astro";
 const { lang } = Astro.props as { lang: Lang };
-const c = copy[lang], n = c.words.length;
-const rec = (x: string, i: number) => x + (i < n - 1 ? "," : ".");
+const c = copy[lang];
 ---
-<section id="sadrzaj" class="sg pin" data-pin="sadrzaj">
-  <div class="stg"><div class="w sdw">
-    <h2>{c.w_h}</h2>
-    <p class="reci" id="reci"><span class="wl">{c.words.slice(0, 6).map((x, i) => <Fragment><span class="wd">{rec(x, i)}</span>{" "}</Fragment>)}</span> <span class="wl">{c.words.slice(6).map((x, i) => <Fragment><span class="wd">{rec(x, i + 6)}</span>{" "}</Fragment>)}<span class="wd hl">{c.w_end}</span></span></p>
-    <div class="wr">{c.photos.map((p) => <div><div class="win"><Slika src={slike[p.id]!} alt={p.alt} widths={[320, 480, 800]} sizes="(max-width: 860px) 60vw, 400px" /></div><div class="sill"></div></div>)}</div>
+<section id="sadrzaj">
+  <div class="trk"><div class="w">
+    <h2 class="h h2">{c.w_h}</h2>
+    <ul class="ch">{c.words.map((x) => <li>{x}</li>)}<li class="kr">{c.w_end}</li></ul>
+    <div class="a5">{c.photos.map((p) => <div class="luk op"><Slika src={slike[p.id]!} alt={p.alt} widths={[280, 420, 640]} sizes="(max-width: 700px) 64vw, (max-width: 1320px) 19vw, 240px" /></div>)}</div>
   </div></div>
-  <Ivica class="edb" />
 </section>
