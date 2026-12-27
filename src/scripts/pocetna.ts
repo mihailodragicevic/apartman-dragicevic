@@ -47,14 +47,18 @@ const prikaziSobu = (i: number) => {
   sobe.forEach((d, k) => { d.classList.toggle("on", k === i); $("button", d).setAttribute("aria-expanded", String(k === i)); });
   slikeSoba.forEach((m, k) => { m.classList.toggle("on", k === i); m.classList.toggle("pre", k === pre); });
 };
+// poslednja soba se pojavi tek na samom kraju, pa se skrol odmah nastavlja dalje
+const KRAJ = 0.96;
+const sobaZa = (p: number) => Math.min(N - 1, Math.floor((p / KRAJ) * (N - 1)));
+const mestoSobe = (i: number) => (i < N - 1 ? ((i + 0.5) / (N - 1)) * KRAJ : (1 + KRAJ) / 2);
 const napredak = () => { const r = sobeSek.getBoundingClientRect(); return stani(0, 1, -r.top / Math.max(1, r.height - innerHeight)); };
 sobe.forEach((d, i) => $("button", d).addEventListener("click", () => {
-  if (pinuje()) { const r = sobeSek.getBoundingClientRect(); scrollBy({ top: r.top + (r.height - innerHeight) * ((i + 0.5) / N), behavior: tiho.matches ? "auto" : "smooth" }); } else prikaziSobu(i);
+  if (pinuje()) { const r = sobeSek.getBoundingClientRect(); scrollBy({ top: r.top + (r.height - innerHeight) * mestoSobe(i), behavior: tiho.matches ? "auto" : "smooth" }); } else prikaziSobu(i);
 }));
 
 function scena() {
   const vh = innerHeight;
-  if (pinuje()) { const r = sobeSek.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { const p = napredak(); sobeSek.style.setProperty("--sp", p.toFixed(3)); prikaziSobu(Math.min(N - 1, Math.floor(p * N))); } }
+  if (pinuje()) { const r = sobeSek.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { const p = napredak(); sobeSek.style.setProperty("--sp", p.toFixed(3)); prikaziSobu(sobaZa(p)); } }
   if (live() && !own) { const r = svetloSek.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { const i = Math.min(3, Math.floor(stani(0, 1, (vh * 0.8 - r.top) / (r.height * 0.85)) * 4)); if (i !== th) svetlo(i, false); } }
 }
 
