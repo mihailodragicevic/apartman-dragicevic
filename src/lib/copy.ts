@@ -171,12 +171,12 @@ const sr = {
       "t": "centar, restorani i prodavnice"
     },
     {
-      "n": "450 m",
-      "t": "autobuska stanica"
-    },
-    {
       "n": "400 m",
       "t": "svečane sale Borović i Milano"
+    },
+    {
+      "n": "450 m",
+      "t": "autobuska stanica"
     },
     {
       "n": "21 km",
@@ -443,12 +443,12 @@ const en: Copy = {
       "t": "centre, restaurants and shops"
     },
     {
-      "n": "450 m",
-      "t": "bus station"
-    },
-    {
       "n": "400 m",
       "t": "Borović and Milano event halls"
+    },
+    {
+      "n": "450 m",
+      "t": "bus station"
     },
     {
       "n": "21 km",
