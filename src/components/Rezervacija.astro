@@ -24,7 +24,7 @@ const strelica = (d: string) => `<svg width="20" height="20" viewBox="0 0 24 24"
       </div>
       <div id="podaci">
         <form id="forma" novalidate>
-          <fieldset><legend>{c.q1}</legend><div class="gls">{[1, 2, 3, 4].map((n) => <label class="gl"><input type="radio" name="guests" value={n} checked={n === 2} aria-label={L.g(n)} />{n}</label>)}</div><p class="mu sm">{c.kids}</p></fieldset>
+          <fieldset><legend>{c.q1}</legend><div class="gls">{[1, 2, 3, 4].map((n) => <label class="gl"><input type="radio" name="guests" value={n} checked={n === 2} aria-label={L.g(n)} /><b>{n}</b><span>{L.g(n).replace(/^\d+\s*/, "")}</span></label>)}</div><p class="mu sm">{c.kids}</p></fieldset>
           <div class="dts"><div><p>{c.arr}, {c.arrT}</p><p id="dOd">{L.none[0]}</p></div><div><p>{c.dep}, {c.depT}</p><p id="dDo">{L.none[1]}</p></div></div>
           <div class="uk"><div><p class="mu sm">{L.tot}</p><p class="cn"><span id="ukupno">{L.num(CENA[2]!)}</span> <small>RSD</small></p></div><p class="mu sm" id="racun">{L.one(L.g(2))}</p></div>
           <p class="por" id="poruka" role="status" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v8M12 18v.5"></path></svg><span></span></p>
