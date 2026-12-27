@@ -175,7 +175,7 @@ const sr = {
       "t": "autobuska stanica"
     },
     {
-      "n": "500 m",
+      "n": "400 m",
       "t": "svečane sale Borović i Milano"
     },
     {
@@ -447,7 +447,7 @@ const en: Copy = {
       "t": "bus station"
     },
     {
-      "n": "500 m",
+      "n": "400 m",
       "t": "Borović and Milano event halls"
     },
     {
