@@ -11,13 +11,32 @@ const live = () => doc.classList.contains("live");
 const pinuje = () => live() && zaustavlja.matches;
 
 /* ---------- zaglavlje i meni ---------- */
-const zag = $("#zaglavlje"), dugme = $<HTMLButtonElement>("#meniDugme"), meni = $("#meni");
-let naVrhu = true;
-const obojiZaglavlje = () => zag.classList.toggle("pun", !naVrhu || !meni.hidden);
-const otvoriMeni = (da: boolean) => { meni.hidden = !da; dugme.setAttribute("aria-expanded", String(da)); obojiZaglavlje(); };
-dugme.addEventListener("click", () => otvoriMeni(meni.hidden));
+const zag = $("#zaglavlje"), dugme = $<HTMLButtonElement>("#meniDugme"), meni = $("#meni"), zatamni = $("#zatamni");
+let naVrhu = true, otvoren = false, tok: Animation[] = [];
+const obojiZaglavlje = () => zag.classList.toggle("pun", !naVrhu || otvoren);
+// krug koji se širi iz dugmeta, stavke uleću jedna za drugom
+const krug = (r: string) => `circle(${r} at calc(100% - 34px) -38px)`;
+const otvoriMeni = (da: boolean) => {
+  if (da === otvoren) return;
+  otvoren = da; dugme.setAttribute("aria-expanded", String(da)); obojiZaglavlje();
+  tok.forEach((a) => a.cancel()); tok = [];
+  const kraj = () => { meni.hidden = !otvoren; zatamni.hidden = !otvoren; };
+  if (tiho.matches) { kraj(); return; }
+  if (da) {
+    kraj();
+    tok.push(meni.animate([{ clipPath: krug("0px") }, { clipPath: krug("150%") }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" }));
+    tok.push(zatamni.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" }));
+    $$("a", meni).forEach((a, i) => tok.push(a.animate([{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 560, delay: 80 + i * 45, easing: "cubic-bezier(.34,1.45,.64,1)", fill: "backwards" })));
+  } else {
+    const a = meni.animate([{ clipPath: krug("150%") }, { clipPath: krug("0px") }], { duration: 380, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+    tok.push(a, zatamni.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" }));
+    a.onfinish = () => { kraj(); tok.forEach((x) => x.cancel()); tok = []; };
+  }
+};
+dugme.addEventListener("click", () => otvoriMeni(!otvoren));
+zatamni.addEventListener("click", () => otvoriMeni(false));
 meni.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) otvoriMeni(false); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !meni.hidden) { otvoriMeni(false); dugme.focus(); } });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && otvoren) { otvoriMeni(false); dugme.focus(); } });
 
 const doElementa = (e: Element, razmak = 0) => scrollBy({ top: e.getBoundingClientRect().top - $(".hdr").offsetHeight - 24 - razmak, behavior: tiho.matches ? "auto" : "smooth" });
 root.addEventListener("click", (ev) => {

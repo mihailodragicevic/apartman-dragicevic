@@ -22,10 +22,14 @@ p.vel{margin-top:20px;max-width:34ch;font-size:20px}
 .lng>*{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:999px;font-size:15px;text-decoration:none}
 .lng span{background:var(--krem);font-weight:650}.lng a{color:var(--mu)}.lng a:hover{color:var(--ik)}
 .hdd .btn{min-height:52px;padding:0 24px}
-.mbt{display:none;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:0;border-radius:999px;background:var(--ik);color:var(--krem)}
-.mbt .x,.mbt[aria-expanded=true] .m{display:none}.mbt[aria-expanded=true] .x{display:inline}
-.mnv{display:flex;flex-direction:column;margin-top:8px;padding:10px;border-radius:28px;background:var(--krem);box-shadow:inset 0 0 0 1.5px var(--bez2)}
-.mnv a{padding:14px 18px;border-radius:18px;font-size:21px;font-weight:600}
+/* meni na telefonu: tri crte se pretvore u X, a meni se otvori kao krug iz dugmeta */
+.mbt{position:relative;display:none;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:0;border-radius:999px;background:var(--ik);color:var(--krem);transition:background-color .3s ease,color .3s ease,transform .18s ease}.mbt:active{transform:scale(.93)}
+.mbt span{position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;border-radius:2px;background:currentColor;transition:transform .55s cubic-bezier(.34,1.45,.64,1),opacity .25s ease}
+.mb1{transform:translateY(-6px)}.mb3{transform:translateY(6px)}
+.mbt[aria-expanded=true]{background:var(--nar);color:var(--ik)}.mbt[aria-expanded=true] .mb1{transform:rotate(45deg)}.mbt[aria-expanded=true] .mb2{opacity:0;transform:scaleX(.2)}.mbt[aria-expanded=true] .mb3{transform:rotate(-45deg)}
+.zt{position:fixed;inset:0;background:rgba(59,42,30,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:auto}#zaglavlje .w{position:relative}
+.mnv{display:flex;flex-direction:column;margin-top:8px;padding:10px;border-radius:28px;background:var(--krem);box-shadow:inset 0 0 0 1.5px var(--bez2),0 18px 40px rgba(59,42,30,.14)}
+.mnv a{padding:14px 18px;border-radius:18px;font-size:21px;font-weight:600}.mnv .mcta{display:none;margin-top:8px;min-height:58px;color:var(--ik);font-size:19px}.mnv .mcta:hover{background:var(--ik);color:var(--krem)}
 
 /* naslovna */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px clamp(40px,5vw,80px);align-items:center;padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
@@ -215,7 +219,7 @@ html.live .zo{animation-name:zo;animation-timing-function:linear;animation-fill-
 .fkt{grid-template-columns:repeat(2,minmax(0,max-content));justify-content:start}
 }
 @media (max-width:700px){
-.dsk{display:none}#traka{display:flex}
+.dsk{display:none}#traka{display:flex}.mnv .mcta{display:flex}
 .a5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;scrollbar-width:none}.a5>*{flex:0 0 64%;scroll-snap-align:start}
 .fkt{grid-template-columns:minmax(0,1fr)}.ftk{padding-bottom:110px}.sn{right:6%}
 .rt{width:124px;height:124px}.rt b{font-size:38px}.bd{width:128px;height:128px;bottom:72px}.bd b{font-size:30px}.bd span{font-size:13px}
